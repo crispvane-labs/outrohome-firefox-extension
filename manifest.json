@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "OutroHome for YouTube™",
+  "short_name": "OutroHome",
+  "version": "0.1.1",
+  "description": "Returns you to a freshly loaded YouTube™ homepage after a video ends, with safe guards for ads, playlists, and comments.",
+  "incognito": "spanning",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{b7f3e412-9a6d-4c8e-a512-7d3f89e4c102}",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "OutroHome",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_popup": "src/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "all_frames": false,
+      "js": [
+        "src/defaults.js",
+        "src/guard-logic.js",
+        "src/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
